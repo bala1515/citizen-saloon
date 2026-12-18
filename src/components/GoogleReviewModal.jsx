@@ -109,7 +109,7 @@ export default function GoogleReviewModal({ isOpen, onClose, onAddReview, servic
                 </svg>
                 <span>Google Review</span>
               </div>
-              <h3 id="review-modal-title">Rate and review ABC Salon</h3>
+              <h3 id="review-modal-title">Rate and review Citizen Hub Hairstyling &amp; Makeup</h3>
               <p className="review-modal-subtitle">Satchiyapuram, Sivakasi · Public review</p>
             </div>
 

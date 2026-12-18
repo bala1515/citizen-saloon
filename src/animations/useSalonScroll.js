@@ -94,6 +94,7 @@ export default function useSalonScroll() {
           .fromTo('.hero-description', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .5 }, .32)
           .fromTo('.hero-support', { opacity: .15, y: 10 }, { opacity: 1, y: 0, duration: .45 }, .44)
           .fromTo('.hero-actions', { opacity: .3, y: 8 }, { opacity: 1, y: 0, duration: .4 }, .56)
+          .fromTo('.hero-logo-medallion', { opacity: 0, scale: .92 }, { opacity: 1, scale: 1, duration: .7 }, .18)
       }
       // Text reveals play once, independently of scroll speed. Fast navigation
       // completes them on leave, so a heading cannot get stuck behind its mask.
@@ -156,7 +157,10 @@ export default function useSalonScroll() {
         },
       })
       // A graphic orbit, rather than a pinned reading section, carries the hero out.
-      gsap.to('.hero-orbit', { rotation: mobile ? 48 : 22, scale: mobile ? .86 : 1, y: desktop ? 65 : -35, ease: 'none', scrollTrigger: {
+      gsap.to('.hero-orbit', { rotation: mobile ? 36 : 18, scale: mobile ? .88 : 1, y: -24, ease: 'none', scrollTrigger: {
+        trigger: '.cinematic-stage', start: 'top top', end: 'bottom top', scrub: .4,
+      } })
+      gsap.to('.hero-logo-showcase', { scale: mobile ? .88 : 1, y: -24, ease: 'none', scrollTrigger: {
         trigger: '.cinematic-stage', start: 'top top', end: 'bottom top', scrub: .4,
       } })
       q('.section-heading').forEach(heading => gsap.fromTo(heading, {

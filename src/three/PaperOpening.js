@@ -101,7 +101,7 @@ export function createPaperOpening(element) {
       const box=mark.getBoundingClientRect(),style=getComputedStyle(mark)
       ctx.font=`${style.fontWeight} ${style.fontSize} ${style.fontFamily}`
       ctx.letterSpacing=style.letterSpacing
-      ctx.fillText('ABC',box.left-stage.left+box.width/2,box.top-stage.top+parseFloat(style.lineHeight)/2)
+      ctx.fillText('CITIZEN HUB',box.left-stage.left+box.width/2,box.top-stage.top+parseFloat(style.lineHeight)/2)
       const caption=mark.querySelector('span'),rect=caption.getBoundingClientRect(),captionStyle=getComputedStyle(caption)
       ctx.font=`${captionStyle.fontWeight} ${captionStyle.fontSize} ${captionStyle.fontFamily}`
       ctx.letterSpacing=captionStyle.letterSpacing

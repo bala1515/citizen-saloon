@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Outfit:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
 
 :root{
   --primary-green:#061A0B;
@@ -16,8 +16,9 @@
   --ink:var(--primary-green);
   --muted:#4A5D4F;
   --line:#DDE3DF;
-  --sans:'DM Sans',sans-serif;
-  --serif:'Manrope',sans-serif;
+  --sans:'Outfit',sans-serif;
+  --serif:'Playfair Display',Georgia,serif;
+  --display:'Cinzel','Playfair Display',Georgia,serif;
   --teal:var(--secondary-green);
   --amber:var(--primary-gold);
   --coral:var(--primary-gold);
@@ -127,15 +128,16 @@ em{
   font-size:15px
 }
 h2{
-  font:800 clamp(38px,4.9vw,76px)/1.09 var(--serif);
-  letter-spacing:-.055em
+  font:700 clamp(38px,4.9vw,74px)/1.1 var(--serif);
+  letter-spacing:-.02em
 }
 h3{
   font-family:var(--serif);
-  letter-spacing:-.035em
+  letter-spacing:-.015em
 }
 h2 em{
-  display:inline
+  display:inline;
+  font-style:italic
 }
 .text-link{
   display:inline-flex;
@@ -188,23 +190,36 @@ h2 em{
 .brand{
   display:flex;
   align-items:center;
-  gap:10px;
+  gap:12px;
   color:var(--primary-green)
 }
 .brand-name{
-  font:800 38px/.9 var(--serif);
-  letter-spacing:-3px
+  font:600 clamp(19px,1.75vw,24px)/1 var(--display);
+  letter-spacing:.06em;
+  white-space:nowrap
+}
+.brand-name em{
+  color:var(--primary-gold)
+}
+.brand-hub{
+  font-family:var(--sans);
+  font-weight:600;
+  font-size:.74em;
+  letter-spacing:.26em;
+  margin-left:.45em;
+  color:var(--primary-green)
 }
 .brand-category{
-  font-size:10px;
-  letter-spacing:2px;
+  font-size:9px;
+  letter-spacing:1.4px;
   font-weight:700;
-  line-height:1.5
+  line-height:1.4
 }
 .brand-category>span{
   display:block;
   font-size:7px;
-  letter-spacing:1.4px
+  letter-spacing:1.4px;
+  color:var(--muted)
 }
 .navigation{
   display:flex;
@@ -252,6 +267,7 @@ h2 em{
   overflow:hidden
 }
 .cinematic-stage{
+  --orbit-size:min(37vw,520px,66svh);
   position:relative;
   min-height:690px;
   height:calc(100svh - 154px);
@@ -261,7 +277,7 @@ h2 em{
 .cinematic-brand{
   position:absolute;
   left:6.5%;
-  top:11%;
+  top:12%;
   z-index:3;
   pointer-events:none
 }
@@ -284,24 +300,70 @@ h2 em{
   border-radius:50%;
   background:var(--primary-gold)
 }
+.hero-brand-lockup{
+  display:inline-flex;
+  flex-direction:column;
+  width:fit-content;
+  max-width:100%
+}
 .cinematic-brand h1.hero-company-name{
-  font:800 clamp(80px,10.5vw,160px)/.86 var(--serif);
-  letter-spacing:-.075em;
+  display:inline-block;
+  width:fit-content;
+  max-width:100%;
+  font:600 clamp(46px,5.8vw,88px)/.86 var(--display);
+  letter-spacing:.05em;
   color:var(--primary-green)
 }
 .hero-company-name>span{
   display:block
 }
+.hero-citizen-line{
+  line-height:.84
+}
 .hero-period{
   color:var(--primary-gold)
 }
+.hero-company-name .hero-hub-line{
+  display:flex;
+  width:100%;
+  align-items:center;
+  gap:clamp(10px,1.4vw,18px);
+  font-family:var(--sans);
+  font-weight:600;
+  font-size:clamp(18px,2vw,28px);
+  line-height:1;
+  letter-spacing:.42em;
+  margin-top:2px;
+  color:var(--primary-green)
+}
+.hero-hub-line::before,.hero-hub-line::after{
+  content:'';
+  flex:1 1 0%;
+  height:1.5px;
+  background:var(--primary-gold)
+}
+.hero-hub-text{
+  padding-left:.42em
+}
+.hero-subtitle{
+  width:100%;
+  margin-top:12px;
+  font-size:clamp(7.8px,1.02vw,14.5px);
+  font-weight:600;
+  letter-spacing:.66em;
+  padding-left:.66em;
+  text-align:center;
+  white-space:nowrap;
+  color:var(--primary-green)
+}
 .hero-description{
-  font:700 clamp(23px,2.4vw,36px)/1.2 var(--serif);
-  letter-spacing:-1px;
-  margin-top:28px
+  font:600 clamp(23px,2.4vw,36px)/1.22 var(--serif);
+  letter-spacing:-.015em;
+  margin-top:20px
 }
 .hero-description em{
-  color:var(--secondary-green)
+  color:var(--secondary-green);
+  font-style:italic
 }
 .hero-support{
   margin-top:16px;
@@ -321,10 +383,10 @@ h2 em{
 }
 .hero-orbit{
   position:absolute;
-  width:min(43vw,640px);
-  aspect-ratio:1;
-  right:4%;
-  top:11%;
+  width:var(--orbit-size);
+  height:var(--orbit-size);
+  right:5.5%;
+  top:calc(50% - var(--orbit-size) / 2 - 16px);
   border-radius:50%;
   background:radial-gradient(circle at 35% 30%,#F2D26B 0%,#D4A017 62%,#AD9358 100%);
   z-index:-1
@@ -332,19 +394,56 @@ h2 em{
 .hero-orbit:after{
   content:'';
   position:absolute;
-  inset:10%;
+  inset:5.5%;
   border:1px solid #061A0B24;
   border-radius:50%
 }
-.hero-orbit>span{
+.hero-orbit-text{
   position:absolute;
-  right:-15px;
-  top:18%;
-  writing-mode:vertical-rl;
-  letter-spacing:2px;
-  font-size:10px;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none
+}
+.hero-orbit-text text{
+  fill:var(--primary-green);
+  font-family:var(--sans);
+  font-size:11px;
   font-weight:700;
-  transform:rotate(12deg)
+  letter-spacing:3.2px
+}
+.hero-logo-showcase{
+  position:absolute;
+  width:var(--orbit-size);
+  height:var(--orbit-size);
+  right:5.5%;
+  top:calc(50% - var(--orbit-size) / 2 - 16px);
+  display:grid;
+  place-items:center;
+  z-index:1;
+  pointer-events:none
+}
+.hero-logo-medallion{
+  width:78%;
+  height:78%;
+  border-radius:50%;
+  background:#FFFFFF;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:15% 17%;
+  box-shadow:0 24px 60px #061A0B24,0 0 0 1px #061A0B14;
+  overflow:hidden
+}
+.hero-logo-medallion img{
+  width:100%;
+  height:100%;
+  max-width:100%;
+  max-height:100%;
+  min-width:0;
+  min-height:0;
+  object-fit:contain;
+  display:block
 }
 .cinematic-bottom{
   position:absolute;
@@ -432,10 +531,35 @@ h2 em{
 .filters button:hover{
   border-color:var(--primary-gold)
 }
-.service-menu-count{
-  font-size:11px;
-  color:#D4DDD7;
+.service-menu-toolbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  flex-wrap:wrap;
   margin-bottom:22px
+}
+.service-menu-count{
+  font-size:12px;
+  letter-spacing:.4px;
+  color:#D4DDD7
+}
+.service-toggle-all{
+  padding:10px 20px;
+  min-height:42px;
+  border:1px solid #ffffff45;
+  background:transparent;
+  color:#ffffff;
+  border-radius:30px;
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:.5px;
+  transition:background .2s,color .2s,border-color .2s
+}
+.service-toggle-all:hover{
+  background:var(--primary-gold);
+  border-color:var(--primary-gold);
+  color:var(--primary-green)
 }
 .service-menu-list{
   list-style:none;
@@ -443,39 +567,147 @@ h2 em{
   padding:0;
   border-top:1px solid #ffffff38
 }
-.service-menu-row{
-  display:grid;
-  grid-template-columns:55px 1fr 1fr;
-  gap:25px;
-  align-items:center;
-  padding:27px 0;
+.price-accordion-item{
   border-bottom:1px solid #ffffff2e;
-  transition:padding .3s,background .3s
+  transition:background .25s
 }
-.service-menu-row:hover{
-  padding-left:15px;
-  background:#061A0B40
+.price-accordion-item.is-open{
+  background:#061A0B2b
 }
-.service-menu-number{
+.price-accordion-heading{
+  margin:0;
+  font-family:inherit
+}
+.price-accordion-trigger{
+  width:100%;
+  background:transparent;
+  border:0;
+  padding:24px 8px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px;
+  text-align:left;
+  color:#ffffff;
+  transition:padding .25s,background .25s
+}
+.price-accordion-trigger:hover{
+  background:#061A0B38
+}
+.price-accordion-left{
+  display:flex;
+  align-items:baseline;
+  gap:22px;
+  min-width:0
+}
+.price-accordion-index{
   font-size:11px;
+  font-weight:700;
+  letter-spacing:1.2px;
+  color:var(--primary-gold);
+  flex-shrink:0
+}
+.price-accordion-title{
+  font:600 clamp(19px,2vw,28px)/1.25 var(--serif);
+  letter-spacing:-.01em;
+  transition:color .2s
+}
+.price-accordion-item.is-open .price-accordion-title,.price-accordion-trigger:hover .price-accordion-title{
   color:var(--primary-gold)
 }
-.service-menu-category{
-  display:block;
-  font-size:9px;
-  letter-spacing:1px;
+.price-accordion-right{
+  display:flex;
+  align-items:center;
+  gap:18px;
+  flex-shrink:0
+}
+.price-accordion-meta{
+  font-size:12px;
+  color:#D4DDD7;
+  letter-spacing:.4px;
+  white-space:nowrap
+}
+.price-accordion-icon{
+  display:grid;
+  place-items:center;
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  border:1px solid #D4A01766;
+  color:var(--primary-gold);
+  font-size:18px;
+  line-height:1;
+  transition:background .2s,color .2s,border-color .2s
+}
+.price-accordion-item.is-open .price-accordion-icon,.price-accordion-trigger:hover .price-accordion-icon{
+  background:var(--primary-gold);
+  border-color:var(--primary-gold);
+  color:var(--primary-green)
+}
+.price-accordion-collapse{
+  overflow:hidden
+}
+.price-accordion-panel{
+  padding:4px 16px 28px 54px
+}
+.price-subsection+.price-subsection{
+  margin-top:24px;
+  padding-top:20px;
+  border-top:1px dashed #ffffff24
+}
+.price-subsection-title{
+  margin:0 0 12px;
+  font-size:11px;
+  font-weight:700;
   text-transform:uppercase;
-  color:var(--secondary-gold);
-  margin-bottom:8px
+  letter-spacing:1.6px;
+  color:var(--primary-gold)
 }
-.service-menu-row h3{
-  font-size:clamp(22px,2.4vw,35px);
-  font-weight:600
+.price-items-list{
+  list-style:none;
+  margin:0;
+  padding:0
 }
-.service-menu-row p{
-  font-size:14px;
-  color:#E3EAE5;
-  max-width:420px
+.price-item-row{
+  display:flex;
+  align-items:baseline;
+  gap:14px;
+  padding:11px 0;
+  border-bottom:1px solid #ffffff16
+}
+.price-item-row:last-child{
+  border-bottom:0
+}
+.price-item-info{
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+  min-width:0
+}
+.price-item-name{
+  font-size:15px;
+  font-weight:500;
+  color:#ffffff;
+  line-height:1.4
+}
+.price-item-details{
+  font-size:12px;
+  color:#C4D2C8;
+  line-height:1.45
+}
+.price-item-dots{
+  flex:1 1 24px;
+  border-bottom:1px dotted #ffffff2e;
+  min-width:16px;
+  align-self:center
+}
+.price-item-value{
+  font-size:15px;
+  font-weight:700;
+  font-variant-numeric:tabular-nums;
+  color:var(--primary-gold);
+  white-space:nowrap;
+  flex-shrink:0
 }
 .service-note{
   display:flex;
@@ -496,6 +728,39 @@ h2 em{
 }
 .transformation-section{
   background:var(--paper)
+}
+.salon-lookbook{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:38px 30px
+}
+.salon-look-card{
+  margin:0
+}
+.salon-look-card .look-image{
+  aspect-ratio:3/4;
+  overflow:hidden;
+  background:#EBEEEC
+}
+.salon-look-card .look-image img{
+  height:100%;
+  width:100%;
+  object-fit:cover;
+  object-position:center 20%
+}
+.salon-look-card figcaption{
+  padding:18px 0 4px
+}
+.salon-look-card figcaption>span{
+  font-size:10px;
+  font-weight:600;
+  letter-spacing:1.5px;
+  color:var(--muted)
+}
+.salon-look-card h3{
+  font-size:21px;
+  margin-top:8px;
+  font-weight:600
 }
 .editorial-gallery{
   display:grid;
@@ -530,8 +795,8 @@ h2 em{
   font-weight:600
 }
 .gallery-statement{
-  font:700 clamp(25px,3.4vw,52px)/1.13 var(--serif);
-  letter-spacing:-2px;
+  font:700 clamp(25px,3.4vw,52px)/1.15 var(--serif);
+  letter-spacing:-.02em;
   position:relative;
   margin:20px 0 60px
 }
@@ -625,8 +890,8 @@ h2 em{
   margin:22px 0
 }
 .rating>strong{
-  font:800 80px/1 var(--serif);
-  letter-spacing:-6px
+  font:700 80px/1 var(--serif);
+  letter-spacing:-.03em
 }
 .rating>div{
   display:flex;
@@ -716,8 +981,8 @@ h2 em{
   padding:30px 0
 }
 .testimonial-area blockquote{
-  font:500 clamp(23px,2.4vw,35px)/1.42 var(--serif);
-  letter-spacing:-1px;
+  font:500 clamp(23px,2.4vw,34px)/1.44 var(--serif);
+  letter-spacing:-.01em;
   margin:0;
   min-height:190px
 }
@@ -932,17 +1197,24 @@ h2 em{
 .section{
   padding:85px 5%
 }
+.cinematic-stage{
+  --orbit-size:min(44vw,430px)
+}
 .cinematic-brand{
   left:5%;
   top:12%
 }
 .cinematic-brand h1.hero-company-name{
-  font-size:clamp(80px,11vw,130px)
+  font-size:clamp(42px,6vw,72px)
 }
-.hero-orbit{
-  top:20%;
-  right:1%;
-  width:47vw
+.hero-subtitle{
+  font-size:clamp(7.8px,1.02vw,12px);
+  letter-spacing:.56em;
+  padding-left:.56em
+}
+.hero-orbit,.hero-logo-showcase{
+  right:3%;
+  top:calc(50% - var(--orbit-size) / 2 - 10px)
 }
 .hero-support{
   font-size:13px
@@ -950,6 +1222,10 @@ h2 em{
 .cinematic-bottom{
   left:5%;
   right:5%
+}
+.salon-lookbook{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:28px 22px
 }
 .look-feature .look-image{
   height:520px
@@ -999,10 +1275,11 @@ h2 em{
   gap:20px
 }
 .brand-name{
-  font-size:32px
+  font-size:18px
 }
 .brand-category{
-  font-size:9px
+  font-size:7.5px;
+  letter-spacing:.9px
 }
 .nav-visit{
   margin-left:auto;
@@ -1057,6 +1334,7 @@ h2{
   gap:13px
 }
 .cinematic-stage{
+  --orbit-size:min(70vw,360px);
   height:850px;
   min-height:0;
   max-height:none
@@ -1072,14 +1350,29 @@ h2{
   margin-bottom:19px
 }
 .cinematic-brand h1.hero-company-name{
-  font-size:clamp(65px,15.7vw,115px);
-  line-height:.87
+  font-size:clamp(38px,9.5vw,60px);
+  line-height:.86
+}
+.hero-company-name .hero-hub-line{
+  font-size:clamp(16px,4vw,22px);
+  letter-spacing:.35em;
+  gap:10px;
+  margin-top:2px
+}
+.hero-hub-text{
+  padding-left:.35em
+}
+.hero-subtitle{
+  margin-top:10px;
+  font-size:clamp(7.5px,1.85vw,11.5px);
+  letter-spacing:.52em;
+  padding-left:.52em
 }
 .hero-company-name>span{
-  display:inline
+  display:block
 }
 .hero-company-name>span+span{
-  margin-left:.1em
+  margin-left:0
 }
 .hero-description{
   margin-top:22px;
@@ -1112,15 +1405,13 @@ h2{
 .hero-services-link{
   font-size:12px
 }
-.hero-orbit{
-  width:73vw;
-  max-width:420px;
-  right:12%;
-  top:43%
+.hero-orbit,.hero-logo-showcase{
+  right:15%;
+  top:47%
 }
-.hero-orbit>span{
-  right:-20px;
-  font-size:8px
+.hero-orbit-text text{
+  font-size:12px;
+  letter-spacing:3.2px
 }
 .cinematic-bottom{
   bottom:15px;
@@ -1152,36 +1443,30 @@ h2{
 .salon-strip>span:nth-child(2){
   display:none
 }
-.service-menu-row{
-  grid-template-columns:26px 1fr;
-  gap:12px;
-  padding:23px 0;
-  align-items:start
+.price-accordion-trigger{
+  padding:20px 4px;
+  gap:12px
 }
-.service-menu-row>p{
-  grid-column:2;
-  font-size:13px;
-  max-width:100%
+.price-accordion-left{
+  gap:12px
 }
-.service-menu-row h3{
-  font-size:25px
+.price-accordion-title{
+  font-size:19px
 }
-.service-menu-number{
-  padding-top:4px
+.price-accordion-meta{
+  display:none
 }
-.service-menu-category{
-  margin-bottom:6px
+.price-accordion-panel{
+  padding:2px 4px 22px 28px
 }
-.filters{
-  gap:7px
+.price-item-name,.price-item-value{
+  font-size:14px
 }
-.filters button{
-  font-size:12px;
-  padding:10px 17px;
-  min-height:44px
+.price-item-dots{
+  display:none
 }
-.service-menu-row:hover{
-  padding-left:0
+.price-item-row{
+  justify-content:space-between
 }
 .service-note{
   display:block;
@@ -1190,6 +1475,21 @@ h2{
 .service-note>a{
   display:inline-block;
   margin-top:14px
+}
+.salon-lookbook{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:22px 14px
+}
+.salon-look-card figcaption{
+  padding:12px 0 2px
+}
+.salon-look-card figcaption>span{
+  font-size:8.5px;
+  letter-spacing:1px
+}
+.salon-look-card h3{
+  font-size:16px;
+  margin-top:6px
 }
 .editorial-gallery{
   gap:24px;
@@ -1326,15 +1626,20 @@ h2{
 
 }
 
+@media(max-width:480px){
+  .header .brand-category{
+  display:none
+}
+}
 @media(max-width:380px){
   .header{
   gap:13px
 }
 .brand-name{
-  font-size:28px
+  font-size:16px
 }
 .brand-category{
-  font-size:8px
+  font-size:7px
 }
 .nav-visit{
   font-size:11px;
@@ -1344,6 +1649,7 @@ h2{
   font-size:11px
 }
 .cinematic-stage{
+  --orbit-size:74vw;
   height:760px
 }
 .hero-company-name>span{
@@ -1353,7 +1659,7 @@ h2{
   margin-left:0
 }
 .cinematic-brand h1.hero-company-name{
-  font-size:76px
+  font-size:38px
 }
 .hero-description{
   font-size:23px;
@@ -1370,14 +1676,17 @@ h2{
   font-size:11px;
   gap:16px
 }
-.hero-orbit{
+.hero-orbit,.hero-logo-showcase{
   top:52%;
-  width:75vw;
-  right:10%
+  right:13%
 }
 .salon-strip{
   font-size:8px;
   letter-spacing:.6px
+}
+.salon-lookbook{
+  grid-template-columns:1fr;
+  gap:24px
 }
 .editorial-gallery{
   grid-template-columns:1fr;

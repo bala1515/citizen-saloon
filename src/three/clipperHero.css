@@ -13,11 +13,11 @@
 .top-shell > .header { transition: opacity .7s ease; }
 .hero-opening-cover { position: absolute; inset: 0; z-index: 5; background: var(--background); display: grid; place-items: center; }
 .hero-opening-cover[data-loading='false'] { visibility: hidden; }
-.opening-monogram { color: var(--primary-green); font: 400 58px/1 var(--serif); text-align: center; letter-spacing: 3px; }
+.opening-monogram { color: var(--primary-green); font: 600 44px/1 var(--display); text-align: center; letter-spacing: 3px; }
 .opening-monogram > span { display: block; font: 500 8px/1 var(--sans); letter-spacing: 3px; margin-top: 20px; color: var(--secondary-gold); }
 .hero-opening-skip { position: absolute; top: 35px; right: 5.5%; z-index: 8; background: #FFFFFFcc; border: 1px solid var(--secondary-gold); color: var(--primary-green); padding: 12px 16px; font-size: 10px; letter-spacing: 1px; }
 .hero-opening-skip > span { margin-left: 18px; }
-.cinematic-brand h1.hero-company-name { font-size: clamp(94px,9.5vw,148px); line-height: .87; letter-spacing: -.025em; }
+.cinematic-brand h1.hero-company-name { font-size: clamp(46px,5.8vw,88px); line-height: .95; letter-spacing: .05em; }
 .hero-company-name .brand-reveal { white-space: nowrap; }
 .clipper-hero-status {
   position: absolute;
@@ -39,7 +39,7 @@
 }
 .clipper-hero-viewport canvas { display: block; width: 100%; height: 100%; }
 @media (max-width: 540px) {
-  .cinematic-brand h1.hero-company-name { font-size: clamp(65px,20vw,92px); }
+  .cinematic-brand h1.hero-company-name { font-size: clamp(36px,9.5vw,56px); }
   .hero-opening-skip { top: 25px; }
   .clipper-hero-status { top: auto; bottom: 17%; left: 8%; right: 7%; text-align: left; font-size: 8px; }
 }

@@ -4,7 +4,7 @@ import CinematicHero from './components/CinematicHero'
 import { SectionLabel, StudioSection, TransformationGallery } from './components/EditorialSections'
 import GsapCardGallery from './components/GsapCardGallery'
 import RevealHeading from './components/RevealHeading'
-import { days, reviews, salon, services } from './data/salonContent'
+import { days, priceMenu, reviews, salon } from './data/salonContent'
 import useSalonScroll from './animations/useSalonScroll'
 import useSalonInteractions from './animations/useSalonInteractions'
 
@@ -12,9 +12,9 @@ function Arrow() { return <span aria-hidden="true">↗</span> }
 
 function Brand() {
   return (
-    <a className="brand" href="#top" aria-label="ABC Salon home">
-      <span className="brand-name">ABC</span>
-      <span className="brand-category">SALON<span>SIVAKASI</span></span>
+    <a className="brand" href="#top" aria-label="Citizen Hub Hairstyling and Makeup home">
+      <span className="brand-name">CITI<em>ZEN</em><span className="brand-hub">HUB</span></span>
+      <span className="brand-category">HAIRSTYLING &amp; MAKEUP<span>SIVAKASI</span></span>
     </a>
   )
 }
@@ -23,7 +23,6 @@ export default function App() {
   useSalonScroll()
   useSalonInteractions()
   const [menu, setMenu] = useState(false)
-  const [category, setCategory] = useState('All')
   const [review, setReview] = useState(0)
   const reduced = useReducedMotion()
   const menuButton = useRef(null)
@@ -56,9 +55,7 @@ export default function App() {
 
     <main id="main">
       <GsapCardGallery
-        allServices={services}
-        category={category}
-        setCategory={setCategory}
+        menu={priceMenu}
         phoneUrl={salon.phoneUrl}
         phone={salon.phone}
       />
@@ -179,15 +176,15 @@ export default function App() {
             })()}
           </div>
         </div>
-        <p className="source-note">ABC Salon is the preview name. These ratings and review summaries belong to {salon.source}, the business in the supplied Google listing. Ratings may change.</p>
+        <p className="source-note">Ratings and review summaries belong to {salon.source} on Google. Ratings may change.</p>
       </section>
 
       <section className="visit-section section" id="visit" aria-labelledby="visit-heading">
-        <div className="visit-copy"><p className="eyebrow">RIGHT HERE IN SIVAKASI</p><RevealHeading id="visit-heading">Your next stop.<br /><em>ABC Salon.</em></RevealHeading><address><strong>Satchiyapuram, Sivakasi</strong><span>1st floor, 66/581B, Sivakasi Industrial Complex,<br />Arumugam Colony, next to Jamuna Devi Hospital,<br />Tamil Nadu 626123.</span></address><a className="visit-phone" href={salon.phoneUrl}>Call {salon.phone} ↗</a><a className="text-link" href={salon.mapsUrl} target="_blank" rel="noreferrer">Get directions <Arrow /></a><p className="source-note">Address and contact details from the supplied {salon.source} listing.</p></div>
+        <div className="visit-copy"><p className="eyebrow">RIGHT HERE IN SIVAKASI</p><RevealHeading id="visit-heading">Your next stop.<br /><em>Citizen Hub.</em></RevealHeading><address><strong>Satchiyapuram, Sivakasi</strong><span>1st floor, 66/581B, Sivakasi Industrial Complex,<br />Arumugam Colony, next to Jamuna Devi Hospital,<br />Tamil Nadu 626123.</span></address><a className="visit-phone" href={salon.phoneUrl}>Call {salon.phone} ↗</a><a className="text-link" href={salon.mapsUrl} target="_blank" rel="noreferrer">Get directions <Arrow /></a><p className="source-note">Address and contact details from the {salon.source} Google listing.</p></div>
         <div className="hours"><div className="hours-title"><h3>Opening hours</h3><span>IST</span></div><dl>{days.map(day => <div key={day}><dt>{day}</dt><dd>9:00 AM – 8:00 PM</dd></div>)}</dl><p className="hours-footnote">Google-listed hours · Checked {salon.checkedAt}.<br />Holiday hours may differ. Please call before visiting.</p></div>
       </section>
     </main>
 
-    <footer className="footer"><div className="footer-top"><Brand /><p>FRESH CUTS. GOOD ENERGY.<br /><span>HAIRSTYLING & MAKEUP / SIVAKASI</span></p><nav aria-label="Footer navigation"><a href="#reviews">Reviews</a><a href="#visit">Visit us</a><a href="#top">Back to top ↑</a></nav></div><div className="footer-bottom"><span>© {new Date().getFullYear()} ABC Salon · Preview brand & concept imagery</span><a href={salon.listingUrl} target="_blank" rel="noreferrer">Business details: {salon.source} on Google ↗</a></div></footer>
+    <footer className="footer"><div className="footer-top"><Brand /><p>FRESH CUTS. GOOD ENERGY.<br /><span>HAIRSTYLING & MAKEUP / SIVAKASI</span></p><nav aria-label="Footer navigation"><a href="#reviews">Reviews</a><a href="#visit">Visit us</a><a href="#top">Back to top ↑</a></nav></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Citizen Hub Hairstyling &amp; Makeup · Concept imagery</span><a href={salon.listingUrl} target="_blank" rel="noreferrer">Business details: {salon.source} on Google ↗</a></div></footer>
   </MotionConfig>
 }
